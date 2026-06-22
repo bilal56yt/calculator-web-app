@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calculator — Muhammad Bilal</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #0a0f1f, #1a2a4a);
+    font-family: 'Segoe UI', sans-serif;
+  }
+  .calc {
+    background: #0d1426;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 24px;
+    padding: 28px;
+    width: 340px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.5);
+  }
+  .title {
+    text-align: center;
+    color: #9cc7e0;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  .display {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    text-align: right;
+  }
+  .display .expr { color: #6a8aaa; font-size: 14px; min-height: 20px; }
+  .display .result { color: #e8eef7; font-size: 36px; font-weight: 700; word-break: break-all; }
+  .btns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  button {
+    padding: 18px;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .btn-num { background: rgba(255,255,255,.07); color: #e8eef7; }
+  .btn-num:hover { background: rgba(255,255,255,.14); transform: scale(1.05); }
+  .btn-op { background: rgba(94,159,196,.2); color: #9cc7e0; }
+  .btn-op:hover { background: rgba(94,159,196,.4); transform: scale(1.05); }
+  .btn-eq { background: linear-gradient(135deg, #9cc7e0, #5e9fc4); color: #08263a; }
+  .btn-eq:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(94,159,196,.4); }
+  .btn-clear { background: rgba(220,80,80,.2); color: #f08080; }
+  .btn-clear:hover { background: rgba(220,80,80,.35); transform: scale(1.05); }
+  .span2 { grid-column: span 2; }
+  .made-by { text-align: center; margin-top: 18px; color: #3a5a7a; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="calc">
+  <div class="title">⚡ Calculator</div>
+  <div class="display">
+    <div class="expr" id="expr"></div>
+    <div class="result" id="result">0</div>
+  </div>
+  <div class="btns">
+    <button class="btn-clear" onclick="clearAll()">AC</button>
+    <button class="btn-op" onclick="toggleSign()">+/-</button>
+    <button class="btn-op" onclick="percent()">%</button>
+    <button class="btn-op" onclick="op('/')">÷</button>
+
+    <button class="btn-num" onclick="num('7')">7</button>
+    <button class="btn-num" onclick="num('8')">8</button>
+    <button class="btn-num" onclick="num('9')">9</button>
+    <button class="btn-op" onclick="op('*')">×</button>
+
+    <button class="btn-num" onclick="num('4')">4</button>
+    <button class="btn-num" onclick="num('5')">5</button>
+    <button class="btn-num" onclick="num('6')">6</button>
+    <button class="btn-op" onclick="op('-')">−</button>
+
+    <button class="btn-num" onclick="num('1')">1</button>
+    <button class="btn-num" onclick="num('2')">2</button>
+    <button class="btn-num" onclick="num('3')">3</button>
+    <button class="btn-op" onclick="op('+')">+</button>
+
+    <button class="btn-num span2" onclick="num('0')">0</button>
+    <button class="btn-num" onclick="dot()">.</button>
+    <button class="btn-eq" onclick="equals()">=</button>
+  </div>
+  <div class="made-by">Built by Muhammad Bilal</div>
+</div>
+
+<script>
+  let current = '0', prev = '', operator = '', justCalc = false;
+
+  const r = document.getElementById('result');
+  const e = document.getElementById('expr');
+
+  function update() { r.textContent = current; }
+
+  function num(n) {
+    if (justCalc) { current = n; justCalc = false; }
+    else current = current === '0' ? n : current + n;
+    update();
+  }
+
+  function dot() {
+    if (!current.includes('.')) current += '.';
+    update();
+  }
+
+  function op(o) {
+    prev = current; operator = o; justCalc = false;
+    e.textContent = current + ' ' + o;
+    current = '0';
+  }
+
+  function equals() {
+    if (!operator) return;
+    const a = parseFloat(prev), b = parseFloat(current);
+    const ops = { '+': a+b, '-': a-b, '*': a*b, '/': b ? a/b : 'Error' };
+    e.textContent = prev + ' ' + operator + ' ' + current + ' =';
+    current = String(ops[operator]);
+    operator = ''; justCalc = true;
+    update();
+  }
+
+  function clearAll() { current = '0'; prev = ''; operator = ''; e.textContent = ''; update(); }
+  function toggleSign() { current = String(parseFloat(current) * -1); update(); }
+  function percent() { current = String(parseFloat(current) / 100); update(); }
+</script>
+</body>
+</html>
